@@ -54,7 +54,7 @@ $$('canvas.embers').forEach(cv=>{
   const ctx=cv.getContext('2d');let W,Hh,parts=[],run=false,raf;const N=+cv.dataset.n||50;const dpr=Math.min(devicePixelRatio||1,2);
   const spr=document.createElement('canvas');spr.width=spr.height=32;const sx=spr.getContext('2d');const gr=sx.createRadialGradient(16,16,0,16,16,16);gr.addColorStop(0,'rgba(255,220,140,1)');gr.addColorStop(.3,'rgba(255,140,40,.8)');gr.addColorStop(1,'rgba(255,80,0,0)');sx.fillStyle=gr;sx.fillRect(0,0,32,32);
   const size=()=>{const r=cv.getBoundingClientRect();W=r.width;Hh=r.height;cv.width=W*dpr;cv.height=Hh*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)};
-  const mk=(init)=>({x:Math.random()*W,y:init?Math.random()*Hh:Hh+10,r:1+Math.random()*3.2,vy:.3+Math.random()*1.1,vx:(Math.random()-.5)*.4,ph:Math.random()*6.28,life:1,dec:.0015+Math.random()*.004});
+  const mk=(init)=>({x:Math.random()*W,y:init?Math.random()*Hh:Hh+10,r:.8+Math.random()*2.2,vy:.3+Math.random()*1.1,vx:(Math.random()-.5)*.4,ph:Math.random()*6.28,life:1,dec:.0015+Math.random()*.004});
   const reset=()=>{size();const n=Math.round(N*Math.min(1.4,W/1200)+8);parts=Array.from({length:n},()=>mk(true))};
   const draw=()=>{ctx.clearRect(0,0,W,Hh);ctx.globalCompositeOperation='lighter';for(const p of parts){p.y-=p.vy;p.ph+=.03;p.x+=p.vx+Math.sin(p.ph)*.35;p.life-=p.dec;if(p.y<-10||p.life<=0)Object.assign(p,mk(false));const s=p.r*6;ctx.globalAlpha=Math.max(0,p.life)*.9;ctx.drawImage(spr,p.x-s/2,p.y-s/2,s,s)}ctx.globalAlpha=1};
   const loop=()=>{draw();if(run)raf=requestAnimationFrame(loop)};
@@ -64,7 +64,7 @@ $$('canvas.embers').forEach(cv=>{
 });
 /* parallax collage */
 const cls=$$('.cl[data-speed]');
-if(cls.length&&!RM){const col=$('.collage');const upd=()=>{const r=col.getBoundingClientRect();const p=(r.top+r.height/2-innerHeight/2);cls.forEach(c=>{c.style.setProperty('--p',p.toFixed(1));c.style.setProperty('--sp',c.dataset.speed)})};addEventListener('scroll',upd,{passive:true});upd()}
+if(cls.length&&!RM&&matchMedia('(min-width:1001px)').matches){const col=$('.collage');const upd=()=>{const r=col.getBoundingClientRect();const p=(r.top+r.height/2-innerHeight/2);cls.forEach(c=>{c.style.setProperty('--p',p.toFixed(1));c.style.setProperty('--sp',c.dataset.speed)})};addEventListener('scroll',upd,{passive:true});upd()}
 /* magnetic + tilt */
 if(FINE&&!RM){
   $$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`});b.addEventListener('pointerleave',()=>b.style.transform='')});

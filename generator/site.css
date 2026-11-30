@@ -103,7 +103,8 @@ p{margin:0 0 16px}.center{text-align:center}.center .lead{margin-inline:auto}
 /* sections */
 .sec{padding:clamp(76px,10vw,140px) 0;position:relative;overflow-x:clip}
 .sec>.wrap{position:relative;z-index:1}
-.granite{background:var(--granite),radial-gradient(ellipse at 80% 0%,rgba(201,161,90,.12),transparent 60%),var(--stone)}
+.granite{background:radial-gradient(ellipse at 80% 0%,rgba(201,161,90,.13),transparent 60%),radial-gradient(ellipse at 0% 100%,rgba(255,106,26,.07),transparent 50%),var(--stone)}
+.granite::before{content:"";position:absolute;inset:0;background:var(--granite);opacity:.12;pointer-events:none}
 .sh{margin-bottom:46px;max-width:780px}.sh.center{margin-inline:auto;text-align:center}
 [data-r]{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 [data-r].in{opacity:1;transform:none}
@@ -295,7 +296,7 @@ p{margin:0 0 16px}.center{text-align:center}.center .lead{margin-inline:auto}
 .demo b{color:var(--gold)}.demo button{width:26px;height:26px;border-radius:50%;border:0;background:rgba(244,236,221,.1);color:var(--cream);cursor:pointer}
 .demo.gone{display:none}
 /* responsive */
-@media(max-width:1000px){.tcards,.ftypes{grid-template-columns:1fr 1fr}.tcard{min-height:460px}.stat-grid{grid-template-columns:1fr 1fr}.collage-grid,.studio-grid,.sig-grid,.split2,.ct-grid{grid-template-columns:1fr}.split2.rev>:first-child{order:0}.bcards,.svcs{grid-template-columns:1fr 1fr}.ftr-grid{grid-template-columns:1fr 1fr}.rsum{grid-template-columns:1fr;gap:30px}}
+@media(max-width:1000px){.collage{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px}.cl{position:relative;inset:auto;width:auto!important;height:auto!important;aspect-ratio:4/3;transform:rotate(var(--rot,0deg))}.cl3{grid-column:1/-1;aspect-ratio:16/9}.tcards,.ftypes{grid-template-columns:1fr 1fr}.tcard{min-height:460px}.stat-grid{grid-template-columns:1fr 1fr}.collage-grid,.studio-grid,.sig-grid,.split2,.ct-grid{grid-template-columns:1fr}.split2.rev>:first-child{order:0}.bcards,.svcs{grid-template-columns:1fr 1fr}.ftr-grid{grid-template-columns:1fr 1fr}.rsum{grid-template-columns:1fr;gap:30px}}
 @media(max-width:700px){
  body{font-size:16.5px}.wrap{width:calc(100% - 36px)}
  .hdr-in{height:70px}.brand img{width:128px}

@@ -81,7 +81,7 @@ def footer():
 <script>window.OKBD={{hours:{HOURS_JS}}};</script><script src="assets/site.js?v={VER}" defer></script></body></html>'''
 
 def phero(pid,eyebrow,h1,lead,crumb,extra=''):
-    return f'''<section class="phero"><div class="phero-bg">{img(pid,"phero-img",eager=True)}</div><div class="phero-shade"></div><canvas class="embers" data-n="40" aria-hidden="true"></canvas>
+    return f'''<section class="phero"><div class="phero-bg">{img(pid,"phero-img",eager=True)}</div><div class="phero-shade"></div><canvas class="embers" data-n="24" aria-hidden="true"></canvas>
 <div class="wrap phero-in"><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span aria-current="page">{crumb}</span></nav>
 <p class="eyebrow">{eyebrow}</p><h1 class="h1 split">{h1}</h1><p class="lead">{lead}</p><div class="ctas">{btn_call()}{extra}</div></div></section>'''
 
@@ -122,7 +122,7 @@ def home():
     body=f'''
 <div class="intro" aria-hidden="true"><div class="intro-in"><svg class="intro-flame" viewBox="0 0 256 256"><use href="#fl"/></svg><div class="intro-word">Outdoor Kitchens <em>by design</em></div><div class="intro-line"></div></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>{FLAME_SYMBOL}</defs></svg>
-<section class="hero"><div class="hero-bg">{img("001","hero-img",eager=True,alt=PH["001"][3])}</div><div class="hero-shade"></div><canvas class="embers" data-n="90" aria-hidden="true"></canvas>
+<section class="hero"><div class="hero-bg">{img("001","hero-img",eager=True,alt=PH["001"][3])}</div><div class="hero-shade"></div><canvas class="embers" data-n="55" aria-hidden="true"></canvas>
 <div class="wrap hero-in"><p class="eyebrow">Custom outdoor kitchens · Orange Park, Florida</p>
 <h1 class="hero-h"><span class="split">What is your dream?</span><em class="hero-em">We can make it a reality.</em></h1>
 <p class="lead hero-lead">Custom outdoor kitchens, fireplaces and complete backyards, designed with you and built on-site by our craftsmen for homes across Northeast Florida.</p>
@@ -139,8 +139,8 @@ def home():
 <p class="stat-note" data-r>“With over 1,000 projects to our credit, you can feel confident in getting a beautiful finished product with 100% complete satisfaction and that ever important WOW factor!”</p></div></section>
 <section class="sec collage-sec"><div class="wrap collage-grid"><div class="collage-tx" data-r><p class="eyebrow">The pictures tell the story</p><h2 class="h2">The results are incredibly beautiful. Just ask our clients.</h2><p>Whether you love to entertain family and friends or just want a personal backyard retreat, we have the knowledge, experience and design skills to turn your desires into reality.</p><a class="btn ember mag" href="gallery.html">{I["arrow"]}<span>See the gallery</span></a></div>
 <div class="collage" aria-hidden="false">
-<div class="cl cl1" data-speed="-0.06">{img("g09","","(max-width:900px) 60vw, 26vw")}</div><div class="cl cl2" data-speed="0.08">{img("131","","(max-width:900px) 50vw, 22vw")}</div>
-<div class="cl cl3" data-speed="-0.12">{img("095","","(max-width:900px) 55vw, 24vw")}</div><div class="cl cl4" data-speed="0.05">{img("012","","(max-width:900px) 50vw, 20vw")}</div><div class="cl cl5" data-speed="-0.03">{img("281","","(max-width:900px) 45vw, 18vw")}</div></div></div></section>
+<div class="cl cl1" data-speed="-0.06">{img("g09","","(max-width:900px) 60vw, 26vw")}</div><div class="cl cl2" data-speed="0.05">{img("131","","(max-width:900px) 50vw, 22vw")}</div>
+<div class="cl cl3" data-speed="-0.07">{img("095","","(max-width:900px) 55vw, 24vw")}</div><div class="cl cl4" data-speed="0.05">{img("012","","(max-width:900px) 50vw, 20vw")}</div><div class="cl cl5" data-speed="-0.03">{img("281","","(max-width:900px) 45vw, 18vw")}</div></div></div></section>
 <section class="sec reviews-band"><div class="wrap">{head2("Rated "+RATING+" on Google","Homeowners say it best.","",True)}
 <div class="rv-car" data-car><div class="rv-track">{revs}</div><div class="rv-ctl"><button class="rv-prev" aria-label="Previous review">‹</button><div class="rv-dots"></div><button class="rv-next" aria-label="Next review">›</button></div></div>
 <p class="center"><a class="link-arrow" href="reviews.html">Read all reviews {I["arrow"]}</a></p></div></section>
@@ -204,7 +204,7 @@ def kitchens():
 <div class="opt-card" data-r><p class="eyebrow">Options include</p><h3 class="h3">The options are endless.</h3><ol class="opts">{opts}</ol></div></div></section>
 <section class="sec prefab granite" id="prefab"><div class="wrap split2 rev"><div data-r><p class="eyebrow">Pre-fab kitchens</p><h2 class="h2">Prefer a ready-made kitchen?</h2><p>Alongside our custom builds, we also offer pre-fab outdoor kitchens. Visit the showroom or call to see the current pre-fab options and what fits your patio.</p>{btn_call("","Ask about pre-fab kitchens")}</div>
 <div class="duo" data-r data-lb>{tile("302",False)}{tile("077",False)}</div></div></section>
-<section class="sec"><div class="wrap">{head2("Recent outdoor kitchens","A few favorites.")}{mosaic(["060","113","037","103","125","g01","014","144","099"])}<p class="center"><a class="link-arrow" href="gallery.html">See every project {I["arrow"]}</a></p></div></section>
+<section class="sec"><div class="wrap">{head2("Recent outdoor kitchens","A few favorites.")}{mosaic(["060","113","037","103","125","g01","014","144","g04"])}<p class="center"><a class="link-arrow" href="gallery.html">See every project {I["arrow"]}</a></p></div></section>
 {cta_band("Let us create your perfect outdoor kitchen design.")}'''
     return page('outdoor-kitchens.html','Custom Outdoor Kitchens & Kitchen Planning | Outdoor Kitchens by Design',
       'Custom outdoor kitchens built on-site in Northeast Florida: 5 design styles, the Signature Design Package, 10 upgrade options and pre-fab kitchens. Try the design studio.',body,'022')
